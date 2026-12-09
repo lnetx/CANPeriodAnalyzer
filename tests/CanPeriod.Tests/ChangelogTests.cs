@@ -138,6 +138,20 @@ public sealed class ChangelogTests
         }
     }
 
+    [Fact]
+    public void ConfigPath_DefaultsNextToExecutable()
+    {
+        // 单文件发布时 AppContext.BaseDirectory 指向 %TEMP%\.net\... 解压目录，
+        // 配置必须写在 exe 旁边，否则关闭程序后设置就丢了。
+        var service = new ConfigService();
+
+        Assert.Equal("config.json", Path.GetFileName(service.ConfigPath));
+
+        string? processDirectory = Path.GetDirectoryName(Environment.ProcessPath);
+        Assert.NotNull(processDirectory);
+        Assert.Equal(processDirectory, Path.GetDirectoryName(service.ConfigPath));
+    }
+
     private static MainViewModel CreateViewModel(out string configPath)
     {
         configPath = TempConfigPath();

@@ -47,10 +47,30 @@ public sealed class ConfigService
 
     public ConfigService(string? configPath = null)
     {
-        _configPath = configPath ?? Path.Combine(AppContext.BaseDirectory, "config.json");
+        _configPath = configPath ?? Path.Combine(ResolveBaseDirectory(), "config.json");
     }
 
     public string ConfigPath => _configPath;
+
+    /// <summary>
+    /// 配置文件应放在 exe 旁边。
+    /// 单文件发布时 AppContext.BaseDirectory 指向 %TEMP%\.net\... 解压目录
+    /// （用户关闭程序后就可能被清掉），因此必须优先使用 Environment.ProcessPath 所在目录。
+    /// </summary>
+    private static string ResolveBaseDirectory()
+    {
+        string? processPath = Environment.ProcessPath;
+        if (!string.IsNullOrEmpty(processPath))
+        {
+            string? directory = Path.GetDirectoryName(processPath);
+            if (!string.IsNullOrEmpty(directory))
+            {
+                return directory;
+            }
+        }
+
+        return AppContext.BaseDirectory;
+    }
 
     public UserSettings Load()
     {

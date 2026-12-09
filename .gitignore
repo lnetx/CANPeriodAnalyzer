@@ -7,6 +7,9 @@ publish/
 *.userosscache
 *.dotCover
 
+# 打包产物（由 dotnet publish 生成，可随时重建，不入库）
+dist/
+
 # 本地发布/诊断产物
 *.dlpbak
 
