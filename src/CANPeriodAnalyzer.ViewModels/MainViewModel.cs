@@ -179,7 +179,31 @@ public partial class MainViewModel : ObservableObject, IDisposable
                 IsEnabled = setting.IsEnabled,
             });
         }
+
+        // 仅在版本变化（含首次启动）时提示一次变更履历
+        _lastSeenVersion = settings.LastSeenVersion ?? string.Empty;
+        _pendingChangelog = !string.Equals(
+            _lastSeenVersion,
+            Core.Changelog.AppInfo.Version,
+            StringComparison.OrdinalIgnoreCase);
     }
+
+    private bool _pendingChangelog;
+
+    /// <summary>已落盘的「已展示版本」，随 SaveSettings 一起写回，避免被新对象覆盖丢失。</summary>
+    private string _lastSeenVersion = string.Empty;
+
+    /// <summary>是否存在待展示的变更履历（首次启动或版本升级后为 true）。</summary>
+    public bool HasPendingChangelog => _pendingChangelog;
+
+    /// <summary>把当前版本记为「已展示」，避免下次启动重复弹窗。</summary>
+    public void MarkChangelogShown()
+    {
+        _pendingChangelog = false;
+        _lastSeenVersion = Core.Changelog.AppInfo.Version;
+    }
+
+    public string DisplayVersion => Core.Changelog.AppInfo.DisplayVersion;
 
     public void SaveSettings()
     {
@@ -187,6 +211,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         {
             MemorySaving = MemorySaving,
             LastFilePaths = [.. FilePaths],
+            LastSeenVersion = _lastSeenVersion,
             Rules = [.. RulesSource.Select(r => new RuleSetting
             {
                 IsEnabled = r.IsEnabled,

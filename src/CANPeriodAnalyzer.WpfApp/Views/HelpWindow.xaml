@@ -33,7 +33,7 @@
                         FontSize="12"
                         FontWeight="Bold"
                         Foreground="#3B82F6"
-                        Text="V1.1.0" />
+                        Text="{Binding DisplayVersion}" />
                 </StackPanel>
             </StackPanel>
         </Border>
@@ -192,120 +192,76 @@
                         Foreground="#0F172A"
                         Text="📝 更新日志" />
 
-                    <Border
-                        Margin="0,0,0,12"
-                        Padding="12"
-                        Background="#F0FDF4"
-                        BorderBrush="#BBF7D0"
-                        BorderThickness="1"
-                        CornerRadius="6">
-                        <StackPanel>
-                            <TextBlock
-                                Margin="0,0,0,6"
-                                FontSize="13"
-                                FontWeight="Bold"
-                                Foreground="#166534"
-                                Text="V1.1.0（当前版本）" />
-                            <TextBlock
-                                Margin="0,2"
-                                Foreground="#475569"
-                                Text="🔧 架构重构：" />
-                            <TextBlock
-                                Margin="4,2,0,2"
-                                Foreground="#475569"
-                                Text="• 列式索引：原始帧不再每帧一个对象，经典 CAN 约 23 B/帧、16 字节 CAN FD 约 39 B/帧" />
-                            <TextBlock
-                                Margin="4,2,0,2"
-                                Foreground="#475569"
-                                Text="• 虚拟化视图：原始帧表与违规清单只物化屏幕上可见的几十行，帧数可达千万级" />
-                            <TextBlock
-                                Margin="4,2,0,2"
-                                Foreground="#475569"
-                                Text="• 单遍分析：一次列扫描得出最小/最大/平均/超差数，取消了原来的二次全量重算" />
-                            <TextBlock
-                                Margin="4,2,0,2"
-                                Foreground="#475569"
-                                Text="• 违规溯源：违规直接记录行号，点击后按二分定位，不再线性扫描全部帧" />
-                            <TextBlock
-                                Margin="0,4"
-                                Foreground="#475569"
-                                Text="🆕 新增功能：" />
-                            <TextBlock
-                                Margin="4,2,0,2"
-                                Foreground="#475569"
-                                Text="• 省内存模式：ASC 可只保存行偏移，payload 按需读取" />
-                            <TextBlock
-                                Margin="4,2,0,2"
-                                Foreground="#475569"
-                                Text="• 规则校验：非法 CAN ID / 重复 ID 在分析前给出明确提示，不再崩溃" />
-                            <TextBlock
-                                Margin="4,2,0,2"
-                                Foreground="#475569"
-                                Text="• 状态栏显示索引大小与每帧字节数，便于评估内存占用" />
-                            <TextBlock
-                                Margin="0,4"
-                                Foreground="#475569"
-                                Text="🐞 缺陷修复：" />
-                            <TextBlock
-                                Margin="4,2,0,2"
-                                Foreground="#475569"
-                                Text="• 修复合并后最小值可能显示为 1.79E+308 的哨兵值缺陷" />
-                            <TextBlock
-                                Margin="4,2,0,2"
-                                Foreground="#475569"
-                                Text="• 修复 BLF FD 载荷偏移常量不一致导致 64 字节帧静默丢数据" />
-                            <TextBlock
-                                Margin="4,2,0,2"
-                                Foreground="#475569"
-                                Text="• 修复 BLF 提前结束读取时非托管对象未释放的泄漏" />
-                            <TextBlock
-                                Margin="4,2,0,2"
-                                Foreground="#475569"
-                                Text="• 修复 CSV 导出时文件名含逗号/引号导致的列错位" />
-                        </StackPanel>
-                    </Border>
+                    <ItemsControl ItemsSource="{Binding Notes}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border
+                                    Margin="0,0,0,12"
+                                    Padding="12"
+                                    Background="#F8FAFC"
+                                    BorderBrush="#E2E8F0"
+                                    BorderThickness="1"
+                                    CornerRadius="6">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock
+                                                FontSize="13"
+                                                FontWeight="Bold"
+                                                Foreground="#475569"
+                                                Text="{Binding Header}" />
+                                            <Border
+                                                Margin="8,0,0,0"
+                                                Padding="6,1"
+                                                VerticalAlignment="Center"
+                                                Background="#DBEAFE"
+                                                CornerRadius="4"
+                                                Visibility="{Binding IsCurrent, Converter={StaticResource BoolToVis}}">
+                                                <TextBlock
+                                                    FontSize="10"
+                                                    FontWeight="Bold"
+                                                    Foreground="#1D4ED8"
+                                                    Text="当前版本" />
+                                            </Border>
+                                        </StackPanel>
 
-                    <Border
-                        Margin="0,0,0,12"
-                        Padding="12"
-                        Background="#F8FAFC"
-                        BorderBrush="#E2E8F0"
-                        BorderThickness="1"
-                        CornerRadius="6">
-                        <StackPanel>
-                            <TextBlock
-                                Margin="0,0,0,6"
-                                FontSize="13"
-                                FontWeight="Bold"
-                                Foreground="#475569"
-                                Text="V1.0.3" />
-                            <TextBlock
-                                Margin="0,2"
-                                Foreground="#64748B"
-                                Text="• 周期分析通道隔离；多文件批量导入；文件过滤下拉框；来源/通道标记" />
-                        </StackPanel>
-                    </Border>
+                                        <TextBlock
+                                            Margin="0,4,0,0"
+                                            FontSize="12"
+                                            Foreground="#64748B"
+                                            Text="{Binding Note.Summary}"
+                                            TextWrapping="Wrap" />
 
-                    <Border
-                        Margin="0,0,0,12"
-                        Padding="12"
-                        Background="#F8FAFC"
-                        BorderBrush="#E2E8F0"
-                        BorderThickness="1"
-                        CornerRadius="6">
-                        <StackPanel>
-                            <TextBlock
-                                Margin="0,0,0,6"
-                                FontSize="13"
-                                FontWeight="Bold"
-                                Foreground="#64748B"
-                                Text="V1.0.1 / V1.0.2" />
-                            <TextBlock
-                                Margin="0,2"
-                                Foreground="#64748B"
-                                Text="• 初始版本：ASC / BLF 双格式解析（含 Vector 与周立功兼容）、流式周期分析、违规秒级溯源、CSV 导出、规则持久化" />
-                        </StackPanel>
-                    </Border>
+                                        <ItemsControl Margin="0,6,0,0" ItemsSource="{Binding Note.Groups}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Margin="0,0,0,6">
+                                                        <TextBlock
+                                                            Margin="0,0,0,2"
+                                                            FontSize="12"
+                                                            FontWeight="SemiBold"
+                                                            Foreground="#475569"
+                                                            Text="{Binding Title}" />
+                                                        <ItemsControl ItemsSource="{Binding Lines}">
+                                                            <ItemsControl.ItemTemplate>
+                                                                <DataTemplate>
+                                                                    <TextBlock
+                                                                        Margin="4,1,0,0"
+                                                                        FontSize="12"
+                                                                        Foreground="#64748B"
+                                                                        Text="{Binding StringFormat=• {0}}"
+                                                                        TextWrapping="Wrap" />
+                                                                </DataTemplate>
+                                                            </ItemsControl.ItemTemplate>
+                                                        </ItemsControl>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                 </StackPanel>
             </ScrollViewer>
         </Border>

@@ -6,6 +6,16 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TieredPGO>true</TieredPGO>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+
+    <!--  版本号唯一来源：改动这里即可同步程序集、文件属性与「关于/使用说明」  -->
+    <Version>1.1.0</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
+    <InformationalVersion>1.1.0</InformationalVersion>
+
+    <Product>CAN·CAN-FD 报文周期质量验证分析工具</Product>
+    <Company>CANPeriodAnalyzer</Company>
+    <Copyright>Copyright © 2026</Copyright>
   </PropertyGroup>
 
 </Project>

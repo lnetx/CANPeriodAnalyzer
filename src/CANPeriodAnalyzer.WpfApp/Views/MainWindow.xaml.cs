@@ -19,6 +19,31 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
+    /// 首次启动（或版本升级后）弹出一次变更履历。
+    /// 放在 Loaded 而不是构造函数里：此时主窗口已显示，弹窗能正确居中并成为模态。
+    /// </summary>
+    protected override void OnContentRendered(EventArgs e)
+    {
+        base.OnContentRendered(e);
+
+        if (!_viewModel.HasPendingChangelog)
+        {
+            return;
+        }
+
+        // 先记录已展示并落盘，避免用户强杀进程后每次都弹
+        _viewModel.MarkChangelogShown();
+        _viewModel.SaveSettings();
+
+        var changelog = new ChangelogWindow(Core.Changelog.ChangelogCatalog.Current)
+        {
+            Owner = this,
+        };
+
+        changelog.ShowDialog();
+    }
+
+    /// <summary>
     /// 选中项变化时把该行滚入视野。
     /// 原始帧表是虚拟 IList（可能上千万行），DataGrid 只会在逻辑选中后按需创建行容器，
     /// 因此必须显式 ScrollIntoView，否则点选违规记录时列表不会跟过去。

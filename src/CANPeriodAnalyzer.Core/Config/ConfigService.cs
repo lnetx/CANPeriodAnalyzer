@@ -27,6 +27,12 @@ public sealed class UserSettings
 
     /// <summary>省内存模式：ASC 走 LazyFile（BLF 自动回退 Inline）。</summary>
     public bool MemorySaving { get; set; }
+
+    /// <summary>
+    /// 已向用户展示过变更履历的版本号。
+    /// 与当前版本不一致（含首次启动的空值）时，启动后弹出一次变更履历。
+    /// </summary>
+    public string LastSeenVersion { get; set; } = string.Empty;
 }
 
 public sealed class ConfigService
