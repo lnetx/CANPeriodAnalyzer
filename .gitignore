@@ -1,0 +1,18 @@
+# 构建输出
+[Bb]in/
+[Oo]bj/
+publish/
+*.user
+*.suo
+*.userosscache
+*.dotCover
+
+# 本地发布/诊断产物
+*.dlpbak
+
+# 本地工具配置
+.commandcode/
+
+# 操作系统
+Thumbs.db
+.DS_Store

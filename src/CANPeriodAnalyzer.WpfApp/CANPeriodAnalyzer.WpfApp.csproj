@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>CANPeriodAnalyzer.WpfApp</RootNamespace>
+    <AssemblyName>CANPeriodAnalyzer</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CANPeriodAnalyzer.Core\CANPeriodAnalyzer.Core.csproj" />
+    <ProjectReference Include="..\CANPeriodAnalyzer.ViewModels\CANPeriodAnalyzer.ViewModels.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="NativeLibs\x64\binlog.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="NativeLibs\x86\binlog.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
